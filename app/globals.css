@@ -1,0 +1,263 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --radius: 0.5rem;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+h3 code {
+  @apply !text-lg md:!text-xl;
+}
+
+pre {
+  @apply !px-0 rounded-lg overflow-x-auto py-4;
+}
+
+pre [data-line] {
+  @apply px-4;
+}
+
+code {
+  @apply text-sm md:text-base !leading-loose;
+}
+
+pre > code {
+  counter-reset: line;
+}
+
+code[data-theme*=" "],
+code[data-theme*=" "] span {
+  color: var(--shiki-light);
+  background-color: var(--shiki-light-bg);
+}
+
+@media (prefers-color-scheme: dark) {
+  code[data-theme*=" "],
+  code[data-theme*=" "] span {
+    color: var(--shiki-dark);
+    background-color: var(--shiki-dark-bg);
+  }
+}
+
+code[data-line-numbers] {
+  counter-reset: line;
+}
+
+code[data-line-numbers] > [data-line]::before {
+  counter-increment: line;
+  content: counter(line);
+  @apply inline-block w-4 mr-4 text-right text-gray-500;
+}
+
+code {
+  counter-reset: line;
+}
+
+code > [data-line]::before {
+  counter-increment: line;
+  content: counter(line);
+
+  /* Other styling */
+  display: inline-block;
+  width: 1rem;
+  margin-right: 2rem;
+  text-align: right;
+  color: gray;
+}
+
+code[data-line-numbers-max-digits="2"] > [data-line]::before {
+  width: 2rem;
+}
+
+code[data-line-numbers-max-digits="3"] > [data-line]::before {
+  width: 3rem;
+}
+
+/* MDX Content Styles */
+.prose {
+  @apply max-w-none;
+}
+
+.prose h1 {
+  @apply scroll-m-20 text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mt-10;
+}
+
+.prose h2 {
+  @apply scroll-m-20 text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight mt-10;
+}
+
+.prose h3 {
+  @apply scroll-m-20 text-lg sm:text-xl md:text-2xl font-semibold tracking-tight mt-8;
+}
+
+.prose h4 {
+  @apply scroll-m-20 text-base sm:text-lg md:text-xl font-semibold tracking-tight mt-8;
+}
+
+.prose p {
+  @apply leading-6 sm:leading-7 md:leading-8 [&:not(:first-child)]:mt-4 sm:[&:not(:first-child)]:mt-6;
+}
+
+.prose ul {
+  @apply my-6 ml-6 list-disc [&>li]:mt-2;
+}
+
+.prose ol {
+  @apply my-6 ml-6 list-decimal [&>li]:mt-2;
+}
+
+.prose blockquote {
+  @apply mt-6 border-l-2 pl-6 italic text-muted-foreground;
+}
+
+.prose code {
+  @apply relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm;
+}
+
+.prose pre {
+  @apply mb-4 mt-6 overflow-x-auto rounded-lg border bg-muted p-4;
+}
+
+.prose table {
+  @apply w-full border-collapse;
+}
+
+.prose th {
+  @apply px-4 py-2 text-left border-b;
+}
+
+.prose td {
+  @apply px-4 py-2 border-b;
+}
+
+.prose thead tr {
+  @apply bg-muted/50;
+}
+
+.prose img {
+  @apply rounded-lg shadow-md my-6;
+}
+
+.prose a {
+  @apply text-primary hover:underline;
+}
+
+/* Syntax Highlighting */
+pre[data-theme*=" "] {
+  @apply bg-muted p-4 rounded-lg overflow-x-auto;
+}
+
+code[data-theme*=" "] {
+  @apply font-mono text-sm;
+}
+
+/* Line Numbers */
+pre[data-line-numbers] {
+  @apply relative;
+}
+
+pre[data-line-numbers] > code {
+  @apply block;
+}
+
+pre[data-line-numbers] > code > span {
+  @apply block;
+}
+
+pre[data-line-numbers] > code > span::before {
+  @apply inline-block w-8 text-right text-muted-foreground mr-4;
+  content: attr(data-line);
+}
+
+/* Mermaid Diagrams */
+.mermaid {
+  @apply my-6;
+}
+
+/* Math Equations */
+.math-display {
+  @apply my-6 overflow-x-auto;
+}
+
+.math-inline {
+  @apply inline-block;
+}
